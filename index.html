@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MyBrothers 🍻</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>MyBrothers 🍻</h1>
+<p>Olá, {{ user }}! <a href="/logout">Sair</a></p>
+
+<form method="POST" action="/postar">
+  <input type="text" name="titulo" placeholder="Título do post" required>
+  <textarea name="conteudo" placeholder="Texto" required></textarea>
+  <button type="submit">Postar</button>
+</form>
+
+<hr>
+
+{% for post in posts %}
+<div class="post">
+  {% set u = users[post.autor] %}
+  <img src="/{{ u.foto }}" alt="Foto" class="avatar">
+  <div class="post-content">
+    <h2>{{ post.titulo }}</h2>
+    <p>{{ post.conteudo }}</p>
+    <small>Postado por {{ post.autor }} em {{ post.data }}</small>
+  </div>
+</div>
+{% endfor %}
+</body>
+</html>
